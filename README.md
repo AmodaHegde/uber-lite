@@ -59,8 +59,6 @@ uber-lite/
 │           ├── silver_transforms.py    # Pure functions for cleansing & feature engineering
 │           └── gold_transforms.py      # Pure aggregation functions for Gold marts
 ├── tests/
-│   ├── conftest.py                     # Shared SparkSession fixtures
-│   └── test_silver_transforms.py       # Unit tests for data quality & transforms
 ├── utils/
 │   ├── inspect_gold.py                 # Gold table inspection script
 │   └── verify_bronze_silver.py         # Table reconciliation & data quality auditor
