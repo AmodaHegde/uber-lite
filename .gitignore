@@ -12,3 +12,5 @@ data_lake/
 
 # IDE settings
 .vscode/
+
+kafka-stack-docker-compose/
