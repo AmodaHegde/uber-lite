@@ -3,13 +3,23 @@ from delta.tables import DeltaTable
 from uber_lite.common.config import (
     GOLD_DAILY_METRICS_PATH,
     GOLD_HOURLY_HOTSPOTS_PATH,
+    POWERBI_EXPORT_PATH,
     SILVER_PATH,
 )
 from uber_lite.common.spark_session import get_spark_session
 from uber_lite.transformations.gold_transforms import (
     aggregate_daily_business_metrics,
-    aggregate_hourly_demand_hotspots,
 )
+
+
+def export_daily_metrics(spark):
+    current_gold = spark.read.format("delta").load(GOLD_DAILY_METRICS_PATH)
+
+    (
+        current_gold.write.mode("overwrite")
+        .option("compression", "snappy")
+        .parquet(POWERBI_EXPORT_PATH)
+    )
 
 
 def upsert_daily_metrics(spark, metrics_df):
@@ -33,6 +43,7 @@ def upsert_daily_metrics(spark, metrics_df):
             .whenNotMatchedInsertAll()
             .execute()
         )
+    export_daily_metrics(spark)
 
 
 def upsert_hourly_hotspots(spark, hotspots_df):
@@ -72,9 +83,9 @@ def run_gold_job():
     daily_metrics_df = aggregate_daily_business_metrics(silver_df)
     upsert_daily_metrics(spark, daily_metrics_df)
 
-    print("[INFO] Computing hourly demand hotspots...")
-    hourly_hotspots_df = aggregate_hourly_demand_hotspots(silver_df)
-    upsert_hourly_hotspots(spark, hourly_hotspots_df)
+    # print("[INFO] Computing hourly demand hotspots...")
+    # hourly_hotspots_df = aggregate_hourly_demand_hotspots(silver_df)
+    # upsert_hourly_hotspots(spark, hourly_hotspots_df)
 
     print("[INFO] Gold marts updated successfully.")
 
