@@ -6,7 +6,7 @@ A production-grade, modular streaming platform that ingests real-time driver tel
 
 ## Architectural Overview
 
-![Architecture Diagram](docs/images/uber-lite-v2.png)
+![Architecture Diagram](docs/images/uber-lite-v3.png)
 
 The highlighted core pipeline ingests streaming telemetry, provides schema enforcement, applies spatial-temporal feature engineering, and computes idempotent business marts ready for BI serving and downstream ML fine-tuning:
 
